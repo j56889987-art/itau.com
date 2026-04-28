@@ -1,0 +1,260 @@
+                                                                    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Status do Cartão</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" type="image/png" href="img/logo-itau-empresas-original.md.png">
+<link rel="apple-touch-icon" href="img/logo-itau-empresas-original.md.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(120deg,#ff7a00,#ff9f1c,#0b0b0b,#ff7a00);
+  background-size:600% 600%;
+  animation:bg 6s infinite linear;
+  color:#fff;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* LOGO FIXA */
+.logo-fixed{
+  position:fixed;
+  top:14px;
+  right:14px;
+  background:transparent;
+  padding:0;
+  box-shadow:none;
+  z-index:10;
+}
+
+.logo-fixed img{
+  width:110px;
+}
+
+.container{
+  max-width:420px;
+  margin:auto;
+  padding:22px;
+  padding-top:80px;
+}
+
+/* ALERTA TOPO */
+.alert-top{
+  background:rgba(255,0,0,.2);
+  border-left:6px solid #ff0000;
+  padding:16px;
+  border-radius:16px;
+  font-size:15px;
+  font-weight:900;
+  margin-bottom:18px;
+}
+
+h1{
+  font-size:30px;
+  font-weight:900;
+  margin-bottom:12px;
+}
+
+.sub{
+  font-size:15px;
+  opacity:.95;
+  margin-bottom:18px;
+}
+
+/* BOX */
+.box{
+  background:rgba(0,0,0,.68);
+  border-radius:22px;
+  padding:20px;
+  margin-bottom:22px;
+}
+
+.list{
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:14px;
+}
+
+/* ALERTA BOX */
+.alert-main{
+  background:rgba(255,0,0,.15);
+  border-left:5px solid #ff0000;
+  padding:14px;
+  border-radius:14px;
+  font-size:13px;
+  font-weight:700;
+}
+
+/* BOTÃO (ÚNICA ANIMAÇÃO) */
+.cta{
+  width:100%;
+  padding:22px;
+  background:linear-gradient(90deg,#ff9f1c,#ff7a00);
+  color:#000;
+  font-size:19px;
+  font-weight:900;
+  border-radius:26px;
+  border:none;
+  cursor:pointer;
+  animation:pulseBtn 1.4s infinite;
+}
+
+@keyframes pulseBtn{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+  100%{transform:scale(1)}
+}
+
+/* OVERLAY */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ff7a00,#ff9f1c);
+  display:none;
+  z-index:999;
+}
+
+.overlay.active{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  padding:40px 20px;
+}
+
+/* LOGO OVERLAY */
+.logo-top{
+  background:transparent;
+  padding:0;
+  margin-bottom:26px;
+}
+
+.logo-top img{
+  width:180px;
+}
+
+.loading-box{
+  text-align:center;
+  max-width:420px;
+}
+
+.loading-box p{
+  font-size:16px;
+  font-weight:700;
+  line-height:1.4;
+  margin-bottom:20px;
+}
+.alert{
+  background:rgba(0,0,0,.25);
+  border-left:6px solid #000;
+  padding:18px;
+  border-radius:16px;
+  font-size:14px;
+  font-weight:800;
+}
+
+.footer{
+  margin-top:24px;
+  font-size:11px;
+  opacity:.9;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo-fixed">
+  <img src="img/logo-itau-empresas-original.md.png" alt="Itaú">
+</div>
+
+<div class="container">
+
+  <div class="alert-top">
+    ⚠️ ATENÇÃO<br><br>
+    AUMENTE O SEU LIMITE DO CARTÃO AGORA MESMO!!
+  </div>
+
+  <h1>Status do seu cartão pode mudar, aumente o limite do seu cartão agora mesmo!</h1>
+
+  <div class="sub">
+    Análises automáticas estão sendo realizadas em tempo real.
+  </div>
+
+  <div class="box">
+
+    <div class="list">
+      ✔ Benefícios ativos<br>
+      ✔ Limites e 0 encargos<br>
+      ✔ 0 Taxas aplicadas<br>
+      ✔ Uso recente do crédito
+    </div>
+
+    <div class="alert-main">
+      🚨 ATENÇÃO FINANCEIRA<br><br>
+      Alguns cartões podem apresentar
+      <strong>juros elevados</strong>,
+      encargos por atraso ou custos adicionais
+      no crédito rotativo.Clique agora em 'continuar' e verifique o que foi alterado em seu cartão...
+    </div>
+
+  </div>
+
+  <button class="cta" onclick="continuar()">CONTINUAR</button>
+
+</div>
+
+<div class="overlay" id="overlay">
+
+  <div class="logo-top">
+    <img src="img/logo-itau-empresas-original.md.png" alt="Itaú">
+  </div>
+
+  <div class="loading-box">
+    <p>
+      Aguarde… estamos redirecionando você<br>
+      para o site oficial do Itaú.
+    </p>
+
+    <div class="alert">
+      ⚠️ ALERTA IMPORTANTE<br><br>
+      Fique atento a <strong>juros abusivos</strong>,
+      encargos ocultos e taxas adicionais.<br><br>
+      Sempre confirme as informações
+      antes de aceitar qualquer oferta.
+    </div>
+
+    <div class="footer">
+      Página informativa • Redirecionamento automático
+    </div>
+  </div>
+
+</div>
+
+<script>
+function continuar(){
+  document.getElementById("overlay").classList.add("active");
+  setTimeout(()=>{
+    window.location.href="start.html";
+  },3000);
+}
+</script>
+
+</body>
+</html>
